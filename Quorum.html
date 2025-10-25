@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Control de Quórum - Condominio Madremonte</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f8f8f8; }
+        h2 { text-align: center; margin-top: 30px; }
+        table { border-collapse: collapse; width: 70%; margin: 20px auto; background: #fff; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+        th { background: #e0e0e0; }
+        .quorum { font-weight: bold; font-size: 1.2em; margin: 20px auto; text-align: center; }
+    </style>
+</head>
+<body>
+    <h2>Control de Quórum - Condominio Madremonte</h2>
+    <table id="tabla">
+        <thead>
+            <tr>
+                <th>Predio</th>
+                <th>Coeficiente</th>
+                <th>Asistió</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Las filas se generan dinámicamente -->
+        </tbody>
+    </table>
+    <div class="quorum" id="resultado"></div>
+    <script>
+        // Datos extraídos del Excel
+        const propiedades = [
+            { predio: 1, coef: 0.0283 },
+            { predio: 2, coef: 0.0344 },
+            { predio: 3, coef: 0.0288 },
+            { predio: 4, coef: 0.0262 },
+            { predio: 5, coef: 0.0297 },
+            { predio: 6, coef: 0.0377 },
+            { predio: 7, coef: 0.0267 },
+            { predio: 8, coef: 0.0270 },
+            { predio: 9, coef: 0.0273 },
+            { predio: 10, coef: 0.0331 },
+            { predio: 11, coef: 0.0356 },
+            { predio: 12, coef: 0.0304 },
+            { predio: 13, coef: 0.0328 },
+            { predio: 14, coef: 0.0417 },
+            { predio: 15, coef: 0.0330 },
+            { predio: 16, coef: 0.0277 },
+            { predio: 17, coef: 0.0257 },
+            { predio: 18, coef: 0.0351 },
+            { predio: 19, coef: 0.0283 },
+            { predio: 20, coef: 0.0307 },
+            { predio: 21, coef: 0.0253 },
+            { predio: 22, coef: 0.0285 },
+            { predio: 23, coef: 0.0294 },
+            { predio: 24, coef: 0.0286 },
+            { predio: 25, coef: 0.0304 },
+            { predio: 26, coef: 0.0261 },
+            { predio: 27, coef: 0.0261 },
+            { predio: 28, coef: 0.0231 },
+            { predio: 29, coef: 0.0241 },
+            { predio: 30, coef: 0.0272 },
+            { predio: 31, coef: 0.0271 },
+            { predio: 32, coef: 0.0254 },
+            { predio: 33, coef: 0.0296 },
+            { predio: 34, coef: 0.0289 }
+        ];
+
+        function generarTabla() {
+            const tbody = document.querySelector("#tabla tbody");
+            propiedades.forEach((prop, idx) => {
+                const fila = document.createElement("tr");
+                fila.innerHTML = `
+                    <td>${prop.predio}</td>
+                    <td>${prop.coef.toFixed(4)}</td>
+                    <td><input type="checkbox" onchange="calcularQuorum()" id="asistio${idx}"></td>
+                `;
+                tbody.appendChild(fila);
+            });
+        }
+
+        function calcularQuorum() {
+            let suma = 0;
+            propiedades.forEach((prop, idx) => {
+                if (document.getElementById(`asistio${idx}`).checked) {
+                    suma += prop.coef;
+                }
+            });
+            const resultado = document.getElementById("resultado");
+            resultado.textContent = `Participación: ${(suma*100).toFixed(2)}% — ${suma > 0.5 ? "¡Hay Quórum!" : "No hay Quórum"}`;
+        }
+
+        generarTabla();
+    </script>
+</body>
+</html>
